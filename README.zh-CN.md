@@ -1,5 +1,7 @@
 # FrontierUpdater
 
+**语言：** [English](README.md) | 简体中文
+
 FrontierUpdater 是一个面向 Codex、Claude 以及类似 AI Agent 的初版 skill，用于给 Obsidian 技术文档维护“前沿信息同步”板块。
 
 它适合用于个人或团队的技术知识库。给定一篇 Markdown 技术文档后，该 skill 会引导 Agent 完成以下流程：

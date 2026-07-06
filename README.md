@@ -1,5 +1,7 @@
 # FrontierUpdater
 
+**Language:** English | [简体中文](README.zh-CN.md)
+
 FrontierUpdater is an early-stage Codex/agent skill for maintaining append-only frontier research updates in Obsidian technical notes.
 
 It is designed for users who manage technical knowledge bases with tools such as Codex, Claude, or similar AI agents. Given a Markdown technical document, the skill helps the agent:
