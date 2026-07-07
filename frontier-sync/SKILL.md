@@ -1,6 +1,6 @@
 ---
 name: frontier-sync
-description: Append-only frontier research synchronization for Obsidian technical documents. Use when the user asks to update, create, maintain, or refresh a "前沿信息同步"/frontier update section in one or more Markdown technical notes, especially when the workflow must first propose 3-10 priority information sources, ask the user which sources to keep/add/remove, write those sources into the document, then collect recent web/paper/documentation updates and append a dated frontier summary without deleting previous updates.
+description: Append-only frontier research synchronization for Obsidian technical documents, with interactive, scheduled, and review modes. Use when the user asks to update, create, maintain, refresh, schedule, automate, or periodically run a "前沿信息同步"/frontier update section in one or more Markdown technical notes. In interactive mode, propose 3-10 priority information sources and ask the user which to keep/add/remove before writing. In scheduled mode, use existing confirmed sources and append dated updates without deleting history. In review mode, collect and report candidate updates without editing files.
 ---
 
 # Frontier Sync
@@ -13,6 +13,16 @@ Synchronize frontier technical developments into Obsidian Markdown notes using a
 2. `前沿信息同步`
 
 Never delete or overwrite previous dated frontier updates.
+
+## Modes
+
+Use one of three modes based on the user request:
+
+1. **Interactive mode**: Use for first-time setup or manual refresh. Propose sources, ask for confirmation, then write sources and append the update.
+2. **Scheduled mode**: Use for Codex scheduled automations or recurring runs. If the document already has `前沿同步优先信息源`, use those existing confirmed sources and do not ask for source confirmation. If the source section is missing, do not invent and write sources unattended; append no frontier update and report that the document needs interactive setup first.
+3. **Review mode**: Use when the user asks to preview, audit, or review possible frontier updates. Collect and summarize candidate updates, but do not edit files unless the user later approves.
+
+For recurring jobs, prefer scheduled mode. The human chooses trusted sources once; the automation periodically checks those sources and appends concise updates only when useful.
 
 ## Required Workflow
 
@@ -31,6 +41,8 @@ Read each target document before proposing sources. Infer:
 For Obsidian notes, preserve frontmatter, wikilinks, headings, callouts, and existing section order.
 
 ### 2. Propose Priority Information Sources
+
+Skip this step in scheduled mode when `前沿同步优先信息源` already exists.
 
 For each document, propose 3-10 priority information sources. Prefer sources in this order:
 
@@ -59,6 +71,8 @@ Present sources as a table:
 
 ### 3. Ask the Required User Question
 
+Skip this step in scheduled mode when using an existing confirmed source list.
+
 Stop and ask the user which sources to keep, remove, or add before writing the source list or frontier update.
 
 Ask in plain language, for example:
@@ -70,6 +84,8 @@ Ask in plain language, for example:
 Do not proceed with web synthesis until the user answers. If the user explicitly says to decide yourself, proceed with the proposed set.
 
 ### 4. Write or Update the Priority Source Section
+
+In scheduled mode, do not rewrite the priority source section unless the user explicitly asked the automation to maintain sources.
 
 After the user confirms sources, update the target note.
 
@@ -108,6 +124,13 @@ Filter collected information:
 - Ignore unrelated product marketing.
 - Do not include rumors.
 
+Scheduled mode filtering:
+
+- Prefer no change over low-signal filler.
+- If no meaningful update is found, either leave the document unchanged or append a short "no significant update" note only when the automation prompt requests it.
+- Do not create long repetitive updates merely because the schedule fired.
+- If several target documents are processed, report per-document status.
+
 ### 6. Append the Dated Frontier Update
 
 If `前沿信息同步` does not exist, create it after `前沿同步优先信息源` and before `参考资料`.
@@ -134,6 +157,8 @@ Use the current local date in `YYYY-MM-DD` format:
 ```
 
 If a document already uses `前沿同步` instead of `前沿信息同步`, keep the existing heading unless the user asks to rename it. For new documents, prefer `前沿信息同步`.
+
+In review mode, output the proposed dated update in the chat instead of editing the document.
 
 ### 7. Preserve Append-Only History
 
@@ -168,6 +193,13 @@ Before final response:
 3. Verify previous dated updates were not deleted.
 4. Verify new links are valid Markdown links.
 5. Report which files were updated.
+
+For scheduled mode, also verify:
+
+1. Every edited document already had confirmed priority sources.
+2. Documents missing priority sources were skipped and reported.
+3. No existing dated update was removed or rewritten.
+4. No empty or low-signal scheduled update was appended.
 
 ## Optional Reference
 

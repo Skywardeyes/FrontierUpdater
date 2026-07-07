@@ -47,6 +47,38 @@
 你希望保留哪些、删除哪些、或者补充哪些？你回复“都保留”也可以。
 ```
 
+## Scheduled Automation Prompt
+
+```text
+Use frontier-sync in scheduled mode to update the following Obsidian technical notes:
+
+- <absolute-path-to-note-1.md>
+- <absolute-path-to-note-2.md>
+
+Rules:
+1. Use each document's existing "前沿同步优先信息源" section.
+2. Do not ask for source confirmation during this scheduled run.
+3. If a document has no confirmed priority source section, skip it and report that it needs interactive setup.
+4. Search confirmed priority sources first, then recent official docs, SDK release notes, papers, or engineering posts when relevant.
+5. Append a new dated "前沿信息同步" entry only when there is meaningful new information.
+6. Never delete or rewrite previous dated entries.
+7. Report which files were updated, skipped, or unchanged.
+```
+
+## Review Mode Output
+
+```markdown
+以下是建议追加到 `{document}` 的前沿信息同步草稿。本次未修改文件。
+
+### YYYY-MM-DD
+
+本次同步时，...
+
+可继续跟踪：
+
+- [Source](https://example.com)
+```
+
 ## Source Type Vocabulary
 
 - 官方规范

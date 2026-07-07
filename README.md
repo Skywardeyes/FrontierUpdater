@@ -13,6 +13,12 @@ It is designed for users who manage technical knowledge bases with tools such as
 5. Search recent official docs, papers, SDK updates, and other high-quality sources.
 6. Append a dated `前沿信息同步` update without deleting previous updates.
 
+It now supports three usage modes:
+
+- **Interactive mode**: first-time setup or manual refresh with user-confirmed sources.
+- **Scheduled mode**: recurring automation that uses existing confirmed sources and appends useful updates.
+- **Review mode**: collect candidate updates without editing files.
+
 This repository currently contains the first version of the skill. It is intentionally modest and procedural. The workflow should improve over time through real use, better source-ranking heuristics, stronger validation, and broader compatibility testing.
 
 ## Repository Layout
@@ -48,6 +54,35 @@ Use frontier-sync to update the frontier information section of my MCP technical
 ```
 
 The skill should first propose priority sources and ask for confirmation before writing the source section or appending the update.
+
+## Scheduled Usage
+
+FrontierUpdater can be combined with Codex scheduled automations.
+
+Recommended workflow:
+
+1. Run the skill once in interactive mode for each target note.
+2. Confirm and write the note's `前沿同步优先信息源` section.
+3. Create a scheduled Codex automation that runs every few days.
+4. In scheduled mode, the automation uses existing confirmed sources and does not ask for source confirmation.
+
+Example scheduled prompt:
+
+```text
+Use frontier-sync in scheduled mode to update the following Obsidian technical notes:
+
+- D:\path\to\MCP.md
+- D:\path\to\Agent.md
+
+Rules:
+1. Use each document's existing "前沿同步优先信息源" section.
+2. Skip documents that have no confirmed priority source section.
+3. Append a new dated "前沿信息同步" entry only when there is meaningful new information.
+4. Never delete or rewrite previous dated entries.
+5. Report which files were updated, skipped, or unchanged.
+```
+
+For most technical notes, every three days or weekly is usually better than daily, because it reduces noisy low-value updates.
 
 ## Design Principles
 
