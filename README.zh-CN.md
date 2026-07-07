@@ -45,17 +45,59 @@ frontier-sync/
 
 复制完成后，如有需要，重启或刷新你的 Agent 环境。
 
-## 使用方式
+## 使用指南
 
-示例请求：
+### 1. 首次交互配置
+
+适合新技术文档，或者你希望重新整理“前沿同步优先信息源”的场景。
+
+示例：
 
 ```text
-使用 frontier-sync 更新我的 MCP 技术文档的前沿信息同步板块。
+使用 frontier-sync interactive 模式，为下面这篇文档配置前沿信息同步：
+
+D:\path\to\MCP.md
+
+请先根据文档内容提出 3-10 个优先信息源，问我哪些保留或补充，然后把确认后的信息源写入文档，并追加今天的前沿信息同步内容。
 ```
 
-按照 skill 设计，Agent 应先提出优先信息源候选，并等待用户确认，然后再写入信息源板块和追加本次前沿同步内容。
+预期流程：
 
-## 定时同步
+1. Agent 读取目标文档。
+2. Agent 提出优先信息源候选。
+3. 用户确认信息源。
+4. Agent 写入 `前沿同步优先信息源`。
+5. Agent 追加带日期的 `前沿信息同步`。
+
+### 2. 手动刷新
+
+适合文档已经有确认过的信息源，你只是想现在手动刷新一次。
+
+示例：
+
+```text
+使用 frontier-sync 刷新下面这篇文档的前沿信息同步板块：
+
+D:\path\to\MCP.md
+
+使用文档中已有的优先信息源。只有发现有意义的新信息时，才追加新的日期条目。
+```
+
+### 3. 审阅模式
+
+适合你想先看候选更新，不希望 Agent 直接改文件的场景。
+
+示例：
+
+```text
+使用 frontier-sync review 模式检查下面这篇文档：
+
+D:\path\to\Agent.md
+
+请根据文档已有优先信息源收集最近前沿动态，但不要修改文件。先把建议追加的日期条目展示给我。
+```
+
+### 4. 定时同步
 
 FrontierUpdater 可以和 Codex scheduled automation 结合使用。
 
@@ -83,6 +125,91 @@ FrontierUpdater 可以和 Codex scheduled automation 结合使用。
 ```
 
 对大多数技术文档来说，每三天或每周同步通常比每天同步更合适，可以减少低价值噪声。
+
+### 5. 创建 Codex 定时任务
+
+在 Codex 中，可以直接用自然语言让 Codex 创建 recurring automation。
+
+示例：
+
+```text
+创建一个 Codex 定时任务，名称为“Frontier sync for Agent notes”。
+
+每 3 天早上 9 点运行一次。
+
+使用 frontier-sync scheduled 模式更新以下文档：
+
+- D:\path\to\MCP.md
+- D:\path\to\Prompt.md
+- D:\path\to\Agent.md
+
+使用每篇文档已有的优先信息源；没有确认信息源的文档跳过；只有发现有意义的新信息时才追加；不要删除历史日期条目。
+```
+
+### 6. 修改定时频率
+
+用户后续可以直接用自然语言让 Codex 修改频率。
+
+示例：
+
+```text
+把“Frontier sync for Agent notes”改成每天早上 9 点运行。
+```
+
+```text
+把“Frontier sync for Agent notes”改成每周一早上 9 点运行。
+```
+
+```text
+把“Frontier sync for Agent notes”改成每周一和周四早上 9 点运行。
+```
+
+```text
+把“Frontier sync for Agent notes”改成每月 1 号早上 9 点运行。
+```
+
+推荐频率：
+
+| 频率 | 适合场景 |
+|------|----------|
+| 每天 | 变化很快的技术、活跃标准、安全敏感主题 |
+| 每 3 天 | 一般前沿跟踪，更新频率和噪声比较均衡 |
+| 每周 | 相对稳定的技术或个人知识库 |
+| 每月 | 成熟技术或低变化参考文档 |
+
+### 7. 暂停、恢复或删除定时任务
+
+示例：
+
+```text
+暂停“Frontier sync for Agent notes”。
+```
+
+```text
+恢复“Frontier sync for Agent notes”。
+```
+
+```text
+删除“Frontier sync for Agent notes”。
+```
+
+### 8. 增加或移除目标文档
+
+示例：
+
+```text
+把下面这篇文档也加入“Frontier sync for Agent notes”：
+
+D:\path\to\NewTechnology.md
+```
+
+示例：
+
+```text
+从“Frontier sync for Agent notes”中移除：
+
+D:\path\to\OldTechnology.md
+```
 
 ## 设计原则
 

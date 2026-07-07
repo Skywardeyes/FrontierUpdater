@@ -45,17 +45,59 @@ For Codex-style local skills, this is commonly one of:
 
 Restart or reload your agent environment if needed.
 
-## Usage
+## Usage Guide
 
-Example request:
+### 1. Interactive Setup
+
+Use this mode for a new technical note, or when you want to rebuild the priority source list.
+
+Example:
 
 ```text
-Use frontier-sync to update the frontier information section of my MCP technical note.
+Use frontier-sync in interactive mode to set up frontier information sync for:
+
+D:\path\to\MCP.md
+
+First propose 3-10 priority information sources, ask me which ones to keep or add, then write the confirmed sources into the note and append today's frontier update.
 ```
 
-The skill should first propose priority sources and ask for confirmation before writing the source section or appending the update.
+Expected behavior:
 
-## Scheduled Usage
+1. The agent reads the target note.
+2. The agent proposes priority sources.
+3. The user confirms sources.
+4. The agent writes `前沿同步优先信息源`.
+5. The agent appends a dated `前沿信息同步` update.
+
+### 2. Manual Refresh
+
+Use this when a note already has confirmed sources and you want to manually refresh it now.
+
+Example:
+
+```text
+Use frontier-sync to refresh the frontier information section of:
+
+D:\path\to\MCP.md
+
+Use the existing priority sources in the note. Append a new dated update only if there is meaningful new information.
+```
+
+### 3. Review Mode
+
+Use this when you want to preview possible updates before editing the note.
+
+Example:
+
+```text
+Use frontier-sync in review mode for:
+
+D:\path\to\Agent.md
+
+Collect recent frontier updates from the note's priority sources, but do not edit the file. Show me the proposed dated update first.
+```
+
+### 4. Scheduled Mode
 
 FrontierUpdater can be combined with Codex scheduled automations.
 
@@ -83,6 +125,89 @@ Rules:
 ```
 
 For most technical notes, every three days or weekly is usually better than daily, because it reduces noisy low-value updates.
+
+### 5. Creating a Codex Scheduled Automation
+
+In Codex, ask for a recurring automation in plain language.
+
+Example:
+
+```text
+Create a Codex scheduled automation named "Frontier sync for Agent notes".
+
+Run every 3 days at 9:00 AM.
+
+Use frontier-sync in scheduled mode to update:
+
+- D:\path\to\MCP.md
+- D:\path\to\Prompt.md
+- D:\path\to\Agent.md
+
+Use each note's existing priority sources, skip notes without confirmed sources, append only meaningful updates, and never delete previous dated entries.
+```
+
+### 6. Changing the Schedule
+
+Users can change the schedule later by asking Codex in natural language.
+
+Examples:
+
+```text
+Change "Frontier sync for Agent notes" to run every day at 9:00 AM.
+```
+
+```text
+Change "Frontier sync for Agent notes" to run every Monday at 9:00 AM.
+```
+
+```text
+Change "Frontier sync for Agent notes" to run every Monday and Thursday at 9:00 AM.
+```
+
+```text
+Change "Frontier sync for Agent notes" to run on the first day of every month at 9:00 AM.
+```
+
+Recommended frequencies:
+
+| Frequency | When to use |
+|-----------|-------------|
+| Daily | Fast-moving technologies, active standards, security-sensitive topics |
+| Every 3 days | General frontier tracking with moderate noise |
+| Weekly | Stable technologies or personal knowledge bases |
+| Monthly | Mature technologies or low-change reference notes |
+
+### 7. Pausing, Resuming, or Deleting the Automation
+
+Examples:
+
+```text
+Pause "Frontier sync for Agent notes".
+```
+
+```text
+Resume "Frontier sync for Agent notes".
+```
+
+```text
+Delete "Frontier sync for Agent notes".
+```
+
+### 8. Adding or Removing Target Notes
+
+Example:
+
+```text
+Update "Frontier sync for Agent notes" to also include:
+
+D:\path\to\NewTechnology.md
+```
+
+Example:
+
+```text
+Remove D:\path\to\OldTechnology.md from "Frontier sync for Agent notes".
+```
 
 ## Design Principles
 
